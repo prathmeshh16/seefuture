@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SeeFuture — Student Internship Portal</title>
+
+  <!-- Google Fonts: DM Serif Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS (CSS VARIABLES)
+       ========================================================================= */
+    :root {
+      --bg-canvas: #FAF8F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3EFEA;
+      --text-navy: #122138;
+      --text-muted: #52627A;
+      --text-light: #7B8AA0;
+
+      --teal-primary: #0D9488;
+      --teal-hover: #0F766E;
+      --teal-soft: #E6F7F5;
+
+      --coral-accent: #F26A5B;
+      --coral-soft: #FFF0EE;
+
+      --border-color: #E5E0D8;
+      --shadow-sm: 0 2px 8px rgba(18, 33, 56, 0.05);
+      --shadow-md: 0 10px 28px rgba(18, 33, 56, 0.08);
+      --shadow-lg: 0 20px 44px rgba(18, 33, 56, 0.14);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+
+      --space-xs: 0.5rem;
+      --space-sm: 0.75rem;
+      --space-md: 1.25rem;
+      --space-lg: 2rem;
+      --space-xl: 3rem;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-serif: 'DM Serif Display', Georgia, serif;
+    }
+
+    /* =========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--text-navy);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3.serif-heading {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      line-height: 1.18;
+      margin: 0;
+      color: var(--text-navy);
+    }
+
+    p {
+      margin: 0;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 0.9375rem;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* =========================================================================
+       3. TOP NAVIGATION BAR
+       ========================================================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      cursor: pointer;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--teal-primary), #122138);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--text-navy);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      color: var(--coral-accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-pill);
+      color: var(--text-muted);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-navy);
+    }
+
+    .nav-btn.active {
+      background: var(--teal-soft);
+      color: var(--teal-hover);
+      font-weight: 600;
+    }
+
+    .nav-badge {
+      background: var(--coral-accent);
+      color: #FFFFFF;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.1rem 0.45rem;
+      border-radius: var(--radius-pill);
+      min-width: 19px;
+      text-align: center;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      position: relative;
+    }
+
+    .profile-trigger {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-pill);
+      padding: 0.3rem 0.85rem 0.3rem 0.35rem;
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .profile-trigger:hover {
+      border-color: var(--teal-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .avatar-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--text-navy);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .profile-meta {
+      text-align: left;
+      line-height: 1.2;
+    }
+
+    .profile-name {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-navy);
+    }
+
+    .profile-role {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .profile-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 10px);
+      width: 245px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      padding: 0.6rem;
+      display: none;
+      z-index: 50;
+    }
+
+    .profile-menu.open {
+      display: block;
+    }
+
+    .profile-menu-header {
+      padding: 0.55rem 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 0.4rem;
+    }
+
+    .profile-menu-item {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 0.55rem 0.65rem;
+      border-radius: var(--radius-sm);
+      color: var(--text-navy);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .profile-menu-item:hover {
+      background: var(--bg-subtle);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.65rem;
+      cursor: pointer;
+      color: var(--text-navy);
+    }
+
+    /* =========================================================================
+       4. DEMO NOTICE BANNER
+       ========================================================================= */
+    .demo-banner {
+      background: #FFF7ED;
+      border-bottom: 1px solid #FED7AA;
+      color: #9A3412;
+      font-size: 0.82rem;
+      padding: 0.55rem 0;
+    }
+
+    .demo-banner-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .demo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       5. HERO SECTION
+       ========================================================================= */
+    .hero {
+      margin-top: var(--space-md);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(125deg, #122138 0%, #1C3554 55%, #0F5E59 100%);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 2.75rem 2.25rem;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(242, 106, 91, 0.2);
+      border: 1px solid rgba(242, 106, 91, 0.45);
+      color: #FFD5CF;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 0.8rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      color: #FFFFFF;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      max-width: 720px;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-subtitle {
+      color: #D7E2EE;
+      font-size: 1.02rem;
+      max-width: 620px;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-search-bar {
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 0.65rem;
+      display: grid;
+      grid-template-columns: 1.7fr 1fr 1fr 1fr auto;
+      gap: 0.55rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-input,
+    .hero-select {
+      width: 100%;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.85rem;
+      color: var(--text-navy);
+      background: var(--bg-canvas);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .hero-input:focus,
+    .hero-select:focus {
+      border-color: var(--teal-primary);
+      background: #FFFFFF;
+    }
+
+    /* =========================================================================
+       6. BUTTONS & BADGES
+       ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--teal-primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-navy);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: #EAE4DC;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--teal-hover);
+      border: 1px solid var(--teal-primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--teal-soft);
+    }
+
+    .btn-coral {
+      background: var(--coral-soft);
+      color: #C84536;
+      border: 1px solid #FAD2CD;
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.84rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .tag-teal {
+      background: var(--teal-soft);
+      color: var(--teal-hover);
+    }
+
+    .tag-coral {
+      background: var(--coral-soft);
+      color: #C84536;
+    }
+
+    .tag-navy {
+      background: #E8EEF5;
+      color: var(--text-navy);
+    }
+
+    .tag-neutral {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       7. MAIN LAYOUT & STUDENT DASHBOARD STRIP
+       ========================================================================= */
+    .main-section {
+      padding: var(--space-lg) 0 var(--space-xl);
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    .dashboard-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      color: var(--text-navy);
+      margin: 0.25rem 0;
+    }
+
+    .stat-foot {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .stat-accent {
+      color: var(--coral-accent);
+      font-weight: 600;
+    }
+
+    /* Explore Grid: Sidebar + Cards */
+    .explore-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .filter-sidebar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 90px;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 1.1rem;
+    }
+
+    .sidebar-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--coral-accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .filter-group label.group-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .checkbox-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .checkbox-item input {
+      accent-color: var(--teal-primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .results-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .results-heading {
+      font-size: 1.65rem;
+    }
+
+    .results-count {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       8. INTERNSHIP CARDS
+       ========================================================================= */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .internship-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .internship-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #D2C9BC;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .company-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--bg-subtle);
+      color: var(--text-navy);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid var(--border-color);
+    }
+
+    .card-title-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-role {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-navy);
+      margin-bottom: 0.15rem;
+    }
+
+    .card-company {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .save-icon-btn {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-color);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .save-icon-btn:hover {
+      border-color: var(--coral-accent);
+      color: var(--coral-accent);
+    }
+
+    .save-icon-btn.saved {
+      background: var(--coral-soft);
+      border-color: var(--coral-accent);
+      color: var(--coral-accent);
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .card-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      background: var(--bg-canvas);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem;
+      font-size: 0.82rem;
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-light);
+    }
+
+    .meta-item strong {
+      color: var(--text-navy);
+      font-weight: 600;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .deadline-text {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       9. STUDENT DASHBOARD & APPLICATIONS / RESOURCES SECTIONS
+       ========================================================================= */
+    .section-header {
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    .dashboard-two-col {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .panel-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .application-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+      margin-bottom: 0.85rem;
+    }
+
+    .application-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .interview-item {
+      padding: 0.9rem 1rem;
+      border-left: 3px solid var(--coral-accent);
+      background: var(--bg-canvas);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 0.8rem;
+    }
+
+    /* Career Resources */
+    .resources-banner {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.75rem;
+    }
+
+    .resources-banner-text {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .resources-banner-img-wrap {
+      min-height: 230px;
+      background: linear-gradient(135deg, #0D9488 0%, #122138 100%);
+      position: relative;
+    }
+
+    .resources-banner-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .resource-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .resource-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0.65rem 0 0.5rem;
+    }
+
+    .resource-list {
+      padding-left: 1.15rem;
+      margin: 0.75rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .resource-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* Empty States */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-md);
+    }
+
+    .empty-state h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .empty-state p {
+      color: var(--text-muted);
+      max-width: 420px;
+      margin: 0 auto 1.2rem;
+      font-size: 0.92rem;
+    }
+
+    /* =========================================================================
+       10. MODALS & TOASTS
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 33, 56, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      max-width: 640px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      padding: 1.75rem;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.15rem;
+      right: 1.15rem;
+      background: var(--bg-subtle);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--text-navy);
+    }
+
+    .form-field {
+      margin-bottom: 1rem;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--text-navy);
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+      background: var(--bg-canvas);
+      color: var(--text-navy);
+      outline: none;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--teal-primary);
+      background: #FFFFFF;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--text-navy);
+      color: #FFFFFF;
+      padding: 0.85rem 1.25rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.88rem;
+      font-weight: 500;
+      z-index: 120;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      padding: 1.75rem 0;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* =========================================================================
+       11. RESPONSIVE BREAKPOINTS
+       ========================================================================= */
+    @media (max-width: 1024px) {
+      .hero-search-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero-search-bar .btn-primary {
+        grid-column: span 2;
+      }
+      .dashboard-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .explore-layout {
+        grid-template-columns: 1fr;
+      }
+      .filter-sidebar {
+        position: static;
+      }
+      .dashboard-two-col,
+      .resources-banner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--bg-surface);
+        border-bottom: 1px solid var(--border-color);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.85rem 1.25rem;
+        box-shadow: var(--shadow-md);
+      }
+      .nav-links.mobile-open {
+        display: flex;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .profile-meta {
+        display: none;
+      }
+      .hero-content {
+        padding: 2rem 1.35rem;
+      }
+      .hero-search-bar {
+        grid-template-columns: 1fr;
+      }
+      .hero-search-bar .btn-primary {
+        grid-column: span 1;
+      }
+      .dashboard-strip {
+        grid-template-columns: 1fr;
+      }
+      .application-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="brand" onclick="switchView('explore')" role="button" tabindex="0" aria-label="SeeFuture Home">
+        <div class="brand-mark">S</div>
+        <span class="brand-name">SeeFuture<span class="brand-dot">.</span></span>
+      </div>
+
+      <nav id="primaryNav" class="nav-links" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-view="explore" onclick="switchView('explore')">Explore Internships</button>
+        <button class="nav-btn" data-view="saved" onclick="switchView('saved')">
+          Saved <span id="savedCountBadge" class="nav-badge">0</span>
+        </button>
+        <button class="nav-btn" data-view="applications" onclick="switchView('applications')">
+          My Applications <span id="appsCountBadge" class="nav-badge">0</span>
+        </button>
+        <button class="nav-btn" data-view="resources" onclick="switchView('resources')">Career Resources</button>
+      </nav>
+
+      <div class="nav-right">
+        <button class="mobile-menu-btn" onclick="toggleMobileNav()" aria-label="Toggle Menu">☰</button>
+
+        <button class="profile-trigger" onclick="toggleProfileMenu()" aria-haspopup="true" aria-expanded="false">
+          <div class="avatar-circle">PB</div>
+          <div class="profile-meta">
+            <span class="profile-name">Prathmesh Barde</span>
+            <span class="profile-role">B.E • 2nd Year </span>
+          </div>
+        </button>
+
+        <div id="profileMenu" class="profile-menu" role="menu">
+          <div class="profile-menu-header">
+            <strong style="display:block; font-size:0.9rem;">Prathmesh Barde</strong>
+            <span style="font-size:0.78rem; color:var(--text-muted);">Student Demo Profile • Pune</span>
+          </div>
+          <button class="profile-menu-item" onclick="switchView('applications'); toggleProfileMenu();">
+            <span>My Applications &amp; Interviews</span><span>→</span>
+          </button>
+          <button class="profile-menu-item" onclick="switchView('saved'); toggleProfileMenu();">
+            <span>Saved Internships</span><span>→</span>
+          </button>
+          <button class="profile-menu-item" onclick="resetDemoData(); toggleProfileMenu();" style="color:#C84536;">
+            <span>Reset  Data</span><span>↺</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sample Data Transparency Banner -->
+  <div class="demo-banner">
+    <div class="container demo-banner-inner">
+      <span class="demo-pill">✦ Interactive Frontend</span>
+      <span>All internship listings, organizations, stipends, and interview dates are illustrative sample data stored locally in your browser.</span>
+    </div>
+  </div>
+
+  <!-- Main Application Wrapper -->
+  <main class="container main-section">
+
+    <!-- =====================================================================
+         VIEW 1: EXPLORE INTERNSHIPS
+         ===================================================================== -->
+    <section id="view-explore" class="view-panel active" aria-label="Explore Internships">
+      <!-- Welcome Hero Panel -->
+      <div class="hero">
+        <img
+          src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80"
+          alt="Illustrative stock photo of college students collaborating on campus"
+          class="hero-bg-img"
+          onerror="this.style.display='none'"
+        />
+        <div class="hero-content">
+          <span class="hero-eyebrow">★ Summer &amp; Winter 2026–27 Sample Opportunities</span>
+          <h1>Find an internship that moves you forward</h1>
+          <p class="hero-subtitle">
+            Explore curated sample internships across India in technology, design, finance, healthcare, and social impact—built to help students discover real-world experience.
+          </p>
+
+          <!-- Hero Search & Primary Filters -->
+          <div class="hero-search-bar" role="search">
+            <input
+              id="searchInput"
+              class="hero-input"
+              type="search"
+              placeholder="Search role, company, or skill (e.g., React, Figma, FinTech)..."
+              aria-label="Search internships"
+              oninput="applyFilters()"
+            />
+            <select id="heroLocation" class="hero-select" aria-label="Filter by Location" onchange="applyFilters()">
+              <option value="All">All Locations</option>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Pune">Pune</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Delhi NCR">Delhi NCR</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Remote">Remote (India)</option>
+            </select>
+            <select id="heroWorkType" class="hero-select" aria-label="Filter by Work Type" onchange="syncWorkTypeFromHero(this.value)">
+              <option value="All">All Work Types</option>
+              <option value="Remote">Remote</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="In-person">In-person</option>
+            </select>
+            <select id="heroIndustry" class="hero-select" aria-label="Filter by Industry" onchange="syncIndustryFromHero(this.value)">
+              <option value="All">All Industries</option>
+              <option value="Software Development">Software Development</option>
+              <option value="Design">Design</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Finance">Finance</option>
+              <option value="Data Analysis">Data Analysis</option>
+              <option value="Healthcare">Healthcare</option>
+              <option value="Social Impact">Social Impact</option>
+            </select>
+            <button class="btn btn-primary" onclick="applyFilters()">Search</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Student Dashboard Strip -->
+      <div class="dashboard-strip" aria-label="Student Dashboard Summary">
+        <div class="stat-card">
+          <span class="stat-label">Applications Sent</span>
+          <div id="dashAppsCount" class="stat-value">1</div>
+          <span class="stat-foot">Track status in <a href="#" onclick="switchView('applications'); return false;" style="color:var(--teal-hover); font-weight:600;">My Applications</a></span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Saved Internships</span>
+          <div id="dashSavedCount" class="stat-value">2</div>
+          <span class="stat-foot">Shortlisted for quick apply</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Next Demo Interview</span>
+          <div class="stat-value" style="font-size:1.35rem; margin-top:0.45rem;">Dec 22, 11:00 AM</div>
+          <span class="stat-foot"><span class="stat-accent">Kaveri Cloud Labs</span> (Sample)</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Recommended Match</span>
+          <div class="stat-value" style="font-size:1.35rem; margin-top:0.45rem;">94% Fit</div>
+          <span class="stat-foot">Frontend &amp; Product tracks</span>
+        </div>
+      </div>
+
+      <!-- Sidebar Filters + Featured Internship Cards -->
+      <div class="explore-layout">
+        <aside class="filter-sidebar" aria-label="Refine Internship Filters">
+          <div class="sidebar-header">
+            <span class="sidebar-title">Refine Filters</span>
+            <button class="reset-link" onclick="resetAllFilters()">Clear all</button>
+          </div>
+
+          <div class="filter-group">
+            <label class="group-label" for="sideIndustry">Industry</label>
+            <select id="sideIndustry" class="hero-select" onchange="syncIndustryFromSide(this.value)">
+              <option value="All">All Industries</option>
+              <option value="Software Development">Software Development</option>
+              <option value="Design">Design</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Finance">Finance</option>
+              <option value="Data Analysis">Data Analysis</option>
+              <option value="Healthcare">Healthcare</option>
+              <option value="Social Impact">Social Impact</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="group-label" for="sideExperience">Experience Level</label>
+            <select id="sideExperience" class="hero-select" onchange="applyFilters()">
+              <option value="All">Any Level</option>
+              <option value="Beginner Friendly">Beginner Friendly</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Final Year / Pre-Placement">Final Year / Pre-Placement</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="group-label">Work Mode</label>
+            <div class="checkbox-list">
+              <label class="checkbox-item">
+                <input type="radio" name="workMode" value="All" checked onchange="syncWorkTypeFromSide(this.value)" /> Any Mode
+              </label>
+              <label class="checkbox-item">
+                <input type="radio" name="workMode" value="Remote" onchange="syncWorkTypeFromSide(this.value)" /> Remote
+              </label>
+              <label class="checkbox-item">
+                <input type="radio" name="workMode" value="Hybrid" onchange="syncWorkTypeFromSide(this.value)" /> Hybrid
+              </label>
+              <label class="checkbox-item">
+                <input type="radio" name="workMode" value="In-person" onchange="syncWorkTypeFromSide(this.value)" /> In-person
+              </label>
+            </div>
+          </div>
+
+          <div class="filter-group" style="margin-bottom:0;">
+            <label class="group-label" for="sideStipend">Minimum Monthly Stipend</label>
+            <select id="sideStipend" class="hero-select" onchange="applyFilters()">
+              <option value="0">Any Stipend</option>
+              <option value="10000">₹10,000+ / month</option>
+              <option value="15000">₹15,000+ / month</option>
+              <option value="20000">₹20,000+ / month</option>
+              <option value="25000">₹25,000+ / month</option>
+            </select>
+          </div>
+        </aside>
+
+        <div>
+          <div class="results-toolbar">
+            <div>
+              <h2 class="results-heading">Featured Sample Internships</h2>
+              <p id="resultsCountText" class="results-count">Showing all opportunities</p>
+            </div>
+            <select id="sortSelect" class="hero-select" style="width:auto;" aria-label="Sort Internships" onchange="applyFilters()">
+              <option value="featured">Sort: Recommended</option>
+              <option value="stipend-desc">Stipend: High to Low</option>
+              <option value="deadline-asc">Deadline: Soonest First</option>
+            </select>
+          </div>
+
+          <div id="internshipsGrid" class="cards-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 2: SAVED INTERNSHIPS
+         ===================================================================== -->
+    <section id="view-saved" class="view-panel" aria-label="Saved Internships">
+      <div class="section-header">
+        <div>
+          <h2>Saved Internships</h2>
+          <p>Opportunities you bookmarked for later review. Stored locally in your browser.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="switchView('explore')">← Back to Explore</button>
+      </div>
+      <div id="savedGrid" class="cards-grid"></div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 3: MY APPLICATIONS & STUDENT DASHBOARD
+         ===================================================================== -->
+    <section id="view-applications" class="view-panel" aria-label="My Applications Dashboard">
+      <div class="section-header">
+        <div>
+          <h2>Student Dashboard &amp; Applications</h2>
+          <p>Monitor your  applications, upcoming interviews, and tailored recommendations.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="switchView('explore')">Browse More Roles</button>
+      </div>
+
+      <div class="dashboard-two-col">
+        <!-- Application Status List -->
+        <div class="panel-card">
+          <div class="panel-title">
+            <span>Application Status</span>
+            <span class="tag tag-neutral"> Tracker</span>
+          </div>
+          <div id="applicationsList"></div>
+        </div>
+
+        <!-- Upcoming Interviews & Recommendations -->
+        <div style="display:flex; flex-direction:column; gap:1.25rem;">
+          <div class="panel-card">
+            <div class="panel-title">
+              <span>Upcoming Interview Dates</span>
+              <span class="tag tag-coral">Sample</span>
+            </div>
+            <div class="interview-item">
+              <strong style="display:block; font-size:0.95rem;">Frontend Developer Intern</strong>
+              <span style="font-size:0.84rem; color:var(--text-muted);">Kaveri Cloud Labs (Sample) • Bengaluru</span>
+              <div style="margin-top:0.35rem; font-size:0.82rem; font-weight:600; color:var(--teal-hover);">
+                Tue, Dec 22, 2026 • 11:00 AM IST (Online Portfolio Walkthrough)
+              </div>
+            </div>
+            <div class="interview-item" style="border-left-color:var(--teal-primary); margin-bottom:0;">
+              <strong style="display:block; font-size:0.95rem;">UI/UX Product Design Intern</strong>
+              <span style="font-size:0.84rem; color:var(--text-muted);">Varnam Studio (Sample) • Pune</span>
+              <div style="margin-top:0.35rem; font-size:0.82rem; font-weight:600; color:var(--text-navy);">
+                Thu, Dec 24, 2026 • 04:00 PM IST (Design Critique Session)
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-title">
+              <span>Recommended for You</span>
+              <span class="tag tag-teal">Curated</span>
+            </div>
+            <div id="recommendedList" style="display:flex; flex-direction:column; gap:0.75rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 4: CAREER RESOURCES
+         ===================================================================== -->
+    <section id="view-resources" class="view-panel" aria-label="Career Resources">
+      <div class="section-header">
+        <div>
+          <h2>Career Resources &amp; Prep Hub</h2>
+          <p>Actionable guides to help you craft a strong resume, prepare for interviews, and stand out.</p>
+        </div>
+      </div>
+
+      <div class="resources-banner">
+        <div class="resources-banner-text">
+          <span class="tag tag-coral" style="width:fit-content;">Student Career Toolkit</span>
+          <h3 class="serif-heading" style="font-size:1.9rem;">Turn classroom projects into internship offers</h3>
+          <p style="color:var(--text-muted); font-size:0.95rem;">
+            You don't need years of prior experience to land a great internship. Recruiters look for clear problem-solving, curiosity, and projects you can explain with confidence.
+          </p>
+          <div>
+            <button class="btn btn-primary btn-sm" onclick="switchView('explore')">Apply Tips to Open Roles</button>
+          </div>
+        </div>
+        <div class="resources-banner-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=80"
+            alt="Illustrative stock photo of a student team discussing career preparation on a laptop"
+            onerror="this.style.display='none'"
+          />
+        </div>
+      </div>
+
+      <div class="resources-grid">
+        <article class="resource-card">
+          <span class="tag tag-teal">Resume Tips</span>
+          <h3>Build a Crisp 1-Page Student Resume</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted);">Make your academic projects and measurable outcomes easy to scan in 15 seconds.</p>
+          <ul class="resource-list">
+            <li>Lead bullet points with action verbs (Built, Analyzed, Designed, Automated).</li>
+            <li>Quantify results where possible (e.g., “Reduced page load time by 35%”).</li>
+            <li>Include links to GitHub, Behance, Kaggle, or live project demos.</li>
+            <li>Keep layout clean with consistent spacing and zero spelling errors.</li>
+          </ul>
+        </article>
+
+        <article class="resource-card">
+          <span class="tag tag-coral">Interview Prep</span>
+          <h3>Ace Technical &amp; Behavioral Rounds</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted);">Structure your answers calmly and show how you think through trade-offs.</p>
+          <ul class="resource-list">
+            <li>Use the <strong>STAR</strong> framework (Situation, Task, Action, Result) for teamwork questions.</li>
+            <li>Be ready to walk through one project end-to-end: what broke and how you fixed it.</li>
+            <li>Research the team's mission and prepare 2 thoughtful questions for the interviewer.</li>
+            <li>Test your microphone, internet, and screen-sharing 10 minutes early.</li>
+          </ul>
+        </article>
+
+        <article class="resource-card">
+          <span class="tag tag-navy">Application Guidance</span>
+          <h3>Stand Out With Tailored Applications</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted);">Quality applications consistently outperform mass copy-paste submissions.</p>
+          <ul class="resource-list">
+            <li>Write a short 3–4 line note connecting your skills directly to the internship role.</li>
+            <li>Highlight relevant coursework, hackathon builds, or volunteer initiatives.</li>
+            <li>Track application deadlines and follow up politely 7–10 days after applying.</li>
+            <li>Never share sensitive ID numbers or pay fees to apply for legitimate internships.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--text-navy); font-family:var(--font-serif); font-size:1.1rem;">SeeFuture.</strong>
+        <span style="margin-left:0.5rem;">Student Internship Portal (Frontend )</span>
+      </div>
+      <div>
+        Sample listings &amp; stock visuals are for demonstration only — not live employer postings.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Details & Demo Application Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="handleBackdropClick(event)">
+    <div class="modal-dialog">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close modal">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- =========================================================================
+       12. VANILLA JAVASCRIPT APPLICATION LOGIC
+       ========================================================================= -->
+  <script>
+    // Clearly labeled sample internship dataset (Indian cities & INR stipends)
+    const SAMPLE_INTERNSHIPS = [
+      {
+        id: 'sf-101',
+        role: 'Frontend Developer Intern',
+        company: 'Kaveri Cloud Labs (Sample)',
+        initials: 'KC',
+        industry: 'Software Development',
+        location: 'Bengaluru',
+        workType: 'Hybrid',
+        experience: 'Intermediate',
+        duration: '6 Months',
+        stipend: 25000,
+        deadline: '2026-12-30',
+        featured: true,
+        skills: ['HTML/CSS', 'JavaScript', 'React', 'REST APIs'],
+        summary: 'Collaborate with product engineers to build accessible web dashboards and reusable UI components for cloud analytics tools.',
+        responsibilities: [
+          'Translate Figma wireframes into responsive, accessible interfaces.',
+          'Optimize component performance and write clean, maintainable code.',
+          'Participate in weekly code reviews and sprint demos.'
+        ]
+      },
+      {
+        id: 'sf-102',
+        role: 'UI/UX Product Design Intern',
+        company: 'Varnam Digital Studio (Sample)',
+        initials: 'VD',
+        industry: 'Design',
+        location: 'Pune',
+        workType: 'Remote',
+        experience: 'Beginner Friendly',
+        duration: '3 Months',
+        stipend: 18000,
+        deadline: '2027-01-05',
+        featured: true,
+        skills: ['Figma', 'Wireframing', 'User Research', 'Design Systems'],
+        summary: 'Assist senior designers in crafting intuitive mobile and web experiences for ed-tech and consumer apps.',
+        responsibilities: [
+          'Create low- and high-fidelity prototypes in Figma.',
+          'Conduct quick usability testing sessions with student cohorts.',
+          'Maintain typography, spacing, and component documentation.'
+        ]
+      },
+      {
+        id: 'sf-103',
+        role: 'Data Analyst Intern',
+        company: 'Narmada FinMetrics (Sample)',
+        initials: 'NF',
+        industry: 'Data Analysis',
+        location: 'Hyderabad',
+        workType: 'Hybrid',
+        experience: 'Intermediate',
+        duration: '4 Months',
+        stipend: 22000,
+        deadline: '2027-01-08',
+        featured: true,
+        skills: ['SQL', 'Python', 'Excel', 'Power BI'],
+        summary: 'Analyze retail payment trends, clean datasets, and build automated weekly reporting dashboards for operations teams.',
+        responsibilities: [
+          'Write SQL queries to aggregate transaction and cohort metrics.',
+          'Build clear visual reports highlighting conversion bottlenecks.',
+          'Present weekly findings to mentors and product leads.'
+        ]
+      },
+      {
+        id: 'sf-104',
+        role: 'Growth & Digital Marketing Intern',
+        company: 'ZestCraft Brands (Sample)',
+        initials: 'ZC',
+        industry: 'Marketing',
+        location: 'Mumbai',
+        workType: 'In-person',
+        experience: 'Beginner Friendly',
+        duration: '3 Months',
+        stipend: 15000,
+        deadline: '2027-01-12',
+        featured: false,
+        skills: ['Content Strategy', 'SEO', 'Analytics', 'Social Media'],
+        summary: 'Support campus outreach campaigns, social storytelling, and SEO content calendars for a consumer wellness brand.',
+        responsibilities: [
+          'Draft engaging campaign copy for Instagram, LinkedIn, and newsletters.',
+          'Track click-through rates and campaign engagement metrics.',
+          'Assist in coordinating college ambassador events.'
+        ]
+      },
+      {
+        id: 'sf-105',
+        role: 'Financial Research & Valuation Intern',
+        company: 'Sahyadri Capital Advisors (Sample)',
+        initials: 'SC',
+        industry: 'Finance',
+        location: 'Mumbai',
+        workType: 'In-person',
+        experience: 'Final Year / Pre-Placement',
+        duration: '6 Months',
+        stipend: 28000,
+        deadline: '2026-12-28',
+        featured: true,
+        skills: ['Financial Modeling', 'Excel', 'Equity Research', 'Valuation'],
+        summary: 'Work alongside analysts evaluating mid-cap Indian manufacturing and renewable energy companies.',
+        responsibilities: [
+          'Prepare three-statement financial models and sector comp tables.',
+          'Summarize quarterly earnings calls and industry reports.',
+          'Assist in drafting investment memos for review.'
+        ]
+      },
+      {
+        id: 'sf-106',
+        role: 'Healthcare Operations & HealthTech Intern',
+        company: 'ArogyaLink Clinics (Sample)',
+        initials: 'AL',
+        industry: 'Healthcare',
+        location: 'Chennai',
+        workType: 'Hybrid',
+        experience: 'Beginner Friendly',
+        duration: '3 Months',
+        stipend: 14000,
+        deadline: '2027-01-15',
+        featured: false,
+        skills: ['Patient Onboarding', 'Process Mapping', 'Excel', 'Communication'],
+        summary: 'Help streamline teleconsultation workflows and patient feedback loops across partner diagnostic clinics.',
+        responsibilities: [
+          'Document appointment booking journeys and identify friction points.',
+          'Coordinate with clinic staff to test digital intake checklists.',
+          'Compile monthly patient satisfaction summaries.'
+        ]
+      },
+      {
+        id: 'sf-107',
+        role: 'Rural Education & Social Impact Intern',
+        company: 'Gramin Disha Foundation (Sample)',
+        initials: 'GD',
+        industry: 'Social Impact',
+        location: 'Pune',
+        workType: 'Hybrid',
+        experience: 'Beginner Friendly',
+        duration: '2 Months',
+        stipend: 10000,
+        deadline: '2027-01-20',
+        featured: false,
+        skills: ['Community Outreach', 'Curriculum Support', 'Impact Reporting'],
+        summary: 'Support digital literacy workshops and career-readiness modules for youth in semi-urban and rural Maharashtra.',
+        responsibilities: [
+          'Co-facilitate weekend digital skills sessions for college students.',
+          'Collect participant feedback to refine learning guides.',
+          'Prepare concise impact stories and quarterly program briefs.'
+        ]
+      },
+      {
+        id: 'sf-108',
+        role: 'Backend & API Engineering Intern',
+        company: 'IndusPay Tech (Sample)',
+        initials: 'IP',
+        industry: 'Software Development',
+        location: 'Delhi NCR',
+        workType: 'Remote',
+        experience: 'Final Year / Pre-Placement',
+        duration: '6 Months',
+        stipend: 30000,
+        deadline: '2027-01-03',
+        featured: true,
+        skills: ['Node.js', 'PostgreSQL', 'API Design', 'Git'],
+        summary: 'Build reliable backend microservices, write unit tests, and improve webhook monitoring for developer APIs.',
+        responsibilities: [
+          'Implement REST endpoints with validation and structured logging.',
+          'Write automated integration tests and OpenAPI documentation.',
+          'Pair with backend engineers on query optimization.'
+        ]
+      }
+    ];
+
+    // LocalStorage Keys
+    const STORAGE_SAVED = 'seefuture_demo_saved_v1';
+    const STORAGE_APPS = 'seefuture_demo_apps_v1';
+
+    // Default initial demo state
+    function loadSavedIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_SAVED);
+        return raw ? JSON.parse(raw) : ['sf-101', 'sf-102'];
+      } catch {
+        return ['sf-101', 'sf-102'];
+      }
+    }
+
+    function loadApplications() {
+      try {
+        const raw = localStorage.getItem(STORAGE_APPS);
+        if (raw) return JSON.parse(raw);
+      } catch {
+        // fallback below
+      }
+      return [
+        {
+          internshipId: 'sf-101',
+          applicantName: 'Ananya Sharma',
+          college: 'COEP / Demo Engineering College',
+          note: 'Built two responsive React dashboards and excited to contribute to accessible UI systems.',
+          appliedOn: '2026-12-14',
+          status: 'Interview Scheduled'
+        }
+      ];
+    }
+
+    let savedIds = loadSavedIds();
+    let applications = loadApplications();
+    let activeView = 'explore';
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_SAVED, JSON.stringify(savedIds));
+        localStorage.setItem(STORAGE_APPS, JSON.stringify(applications));
+      } catch {
+        // Ignore storage quota issues in private browsing
+      }
+    }
+
+    // =========================================================================
+    // NAVIGATION & HEADER CONTROLS
+    // =========================================================================
+    function switchView(viewName) {
+      activeView = viewName;
+      document.querySelectorAll('.view-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === `view-${viewName}`);
+      });
+      document.querySelectorAll('#primaryNav .nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewName);
+      });
+      document.getElementById('primaryNav').classList.remove('mobile-open');
+
+      if (viewName === 'explore') applyFilters();
+      if (viewName === 'saved') renderSavedView();
+      if (viewName === 'applications') renderApplicationsView();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileNav() {
+      document.getElementById('primaryNav').classList.toggle('mobile-open');
+    }
+
+    function toggleProfileMenu() {
+      const menu = document.getElementById('profileMenu');
+      const trigger = document.querySelector('.profile-trigger');
+      const isOpen = menu.classList.toggle('open');
+      trigger.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    document.addEventListener('click', (event) => {
+      const menu = document.getElementById('profileMenu');
+      const trigger = document.querySelector('.profile-trigger');
+      if (menu.classList.contains('open') && !menu.contains(event.target) && !trigger.contains(event.target)) {
+        menu.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // =========================================================================
+    // FILTERING & SORTING
+    // =========================================================================
+    function syncIndustryFromHero(val) {
+      document.getElementById('sideIndustry').value = val;
+      applyFilters();
+    }
+
+    function syncIndustryFromSide(val) {
+      document.getElementById('heroIndustry').value = val;
+      applyFilters();
+    }
+
+    function syncWorkTypeFromHero(val) {
+      const radio = document.querySelector(`input[name="workMode"][value="${val}"]`);
+      if (radio) radio.checked = true;
+      applyFilters();
+    }
+
+    function syncWorkTypeFromSide(val) {
+      document.getElementById('heroWorkType').value = val;
+      applyFilters();
+    }
+
+    function resetAllFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('heroLocation').value = 'All';
+      document.getElementById('heroWorkType').value = 'All';
+      document.getElementById('heroIndustry').value = 'All';
+      document.getElementById('sideIndustry').value = 'All';
+      document.getElementById('sideExperience').value = 'All';
+      document.getElementById('sideStipend').value = '0';
+      document.getElementById('sortSelect').value = 'featured';
+      const anyRadio = document.querySelector('input[name="workMode"][value="All"]');
+      if (anyRadio) anyRadio.checked = true;
+      applyFilters();
+    }
+
+    function getFilteredInternships() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const location = document.getElementById('heroLocation').value;
+      const workType = document.getElementById('heroWorkType').value;
+      const industry = document.getElementById('sideIndustry').value;
+      const experience = document.getElementById('sideExperience').value;
+      const minStipend = Number(document.getElementById('sideStipend').value);
+      const sortBy = document.getElementById('sortSelect').value;
+
+      let list = SAMPLE_INTERNSHIPS.filter(item => {
+        const matchesQuery = !query || [
+          item.role,
+          item.company,
+          item.industry,
+          item.location,
+          ...item.skills
+        ].join(' ').toLowerCase().includes(query);
+
+        const matchesLocation =
+          location === 'All' ||
+          item.location === location ||
+          (location === 'Remote' && item.workType === 'Remote');
+
+        const matchesWorkType = workType === 'All' || item.workType === workType;
+        const matchesIndustry = industry === 'All' || item.industry === industry;
+        const matchesExp = experience === 'All' || item.experience === experience;
+        const matchesStipend = item.stipend >= minStipend;
+
+        return matchesQuery && matchesLocation && matchesWorkType && matchesIndustry && matchesExp && matchesStipend;
+      });
+
+      if (sortBy === 'stipend-desc') {
+        list.sort((a, b) => b.stipend - a.stipend);
+      } else if (sortBy === 'deadline-asc') {
+        list.sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
+      } else {
+        list.sort((a, b) => Number(b.featured) - Number(a.featured));
+      }
+
+      return list;
+    }
+
+    function applyFilters() {
+      const filtered = getFilteredInternships();
+      const grid = document.getElementById('internshipsGrid');
+      const countText = document.getElementById('resultsCountText');
+
+      countText.textContent = `Showing ${filtered.length} of ${SAMPLE_INTERNSHIPS.length} sample internships`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column:1 / -1;">
+            <h3>No internships match your filters</h3>
+            <p>Try broadening your location, stipend range, or clearing your search keywords.</p>
+            <button class="btn btn-primary btn-sm" onclick="resetAllFilters()">Reset All Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(renderInternshipCard).join('');
+    }
+
+    // =========================================================================
+    // CARD & VIEW RENDERING
+    // =========================================================================
+    function formatINR(amount) {
+      return '₹' + amount.toLocaleString('en-IN') + '/mo';
+    }
+
+    function formatDate(dateStr) {
+      const d = new Date(dateStr + 'T00:00:00');
+      return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function hasApplied(id) {
+      return applications.some(app => app.internshipId === id);
+    }
+
+    function renderInternshipCard(item) {
+      const isSaved = savedIds.includes(item.id);
+      const applied = hasApplied(item.id);
+
+      return `
+        <article class="internship-card">
+          <div>
+            <div class="card-top">
+              <div class="company-badge" aria-hidden="true">${item.initials}</div>
+              <div class="card-title-wrap">
+                <h3 class="card-role">${item.role}</h3>
+                <div class="card-company">
+                  <span>${item.company}</span>
+                </div>
+              </div>
+              <button
+                class="save-icon-btn ${isSaved ? 'saved' : ''}"
+                onclick="toggleSave('${item.id}')"
+                aria-label="${isSaved ? 'Remove from saved' : 'Save internship'}"
+                title="${isSaved ? 'Saved' : 'Save for later'}"
+              >
+                ${isSaved ? '♥' : '♡'}
+              </button>
+            </div>
+
+            <div class="card-tags" style="margin-top:0.85rem;">
+              <span class="tag tag-teal">${item.workType}</span>
+              <span class="tag tag-navy">${item.industry}</span>
+              ${applied ? '<span class="tag tag-coral">Applied</span>' : ''}
+            </div>
+          </div>
+
+          <div class="card-meta-grid">
+            <div class="meta-item">
+              <span>Location</span>
+              <strong>${item.location}</strong>
+            </div>
+            <div class="meta-item">
+              <span>Stipend (Sample)</span>
+              <strong>${formatINR(item.stipend)}</strong>
+            </div>
+            <div class="meta-item">
+              <span>Duration</span>
+              <strong>${item.duration}</strong>
+            </div>
+            <div class="meta-item">
+              <span>Level</span>
+              <strong>${item.experience}</strong>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <span class="deadline-text">Apply by <strong>${formatDate(item.deadline)}</strong></span>
+            <button class="btn btn-primary btn-sm" onclick="openDetailsModal('${item.id}')">View Details</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSavedView() {
+      const grid = document.getElementById('savedGrid');
+      const savedList = SAMPLE_INTERNSHIPS.filter(item => savedIds.includes(item.id));
+
+      if (savedList.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column:1 / -1;">
+            <h3>No saved internships yet</h3>
+            <p>Tap the heart icon on any internship card to build your shortlist.</p>
+            <button class="btn btn-primary btn-sm" onclick="switchView('explore')">Explore Internships</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = savedList.map(renderInternshipCard).join('');
+    }
+
+    function renderApplicationsView() {
+      const listEl = document.getElementById('applicationsList');
+      const recEl = document.getElementById('recommendedList');
+
+      if (applications.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <h3>No applications submitted yet</h3>
+            <p>Submit a quick demo application on any internship to track its status here.</p>
+            <button class="btn btn-primary btn-sm" onclick="switchView('explore')">Find Internships</button>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = applications.map(app => {
+          const roleObj = SAMPLE_INTERNSHIPS.find(i => i.id === app.internshipId);
+          if (!roleObj) return '';
+          const statusClass = app.status === 'Interview Scheduled' ? 'tag-coral' : 'tag-teal';
+          return `
+            <div class="application-row">
+              <div>
+                <strong style="display:block; font-size:0.98rem;">${roleObj.role}</strong>
+                <span style="font-size:0.84rem; color:var(--text-muted);">${roleObj.company} • ${roleObj.location} (${roleObj.workType})</span>
+                <div style="font-size:0.78rem; color:var(--text-light); margin-top:0.25rem;">
+                  Demo Applied: ${formatDate(app.appliedOn)} • Applicant: ${escapeHtml(app.applicantName)}
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                <span class="tag ${statusClass}">${app.status}</span>
+                <button class="btn btn-secondary btn-sm" onclick="openDetailsModal('${roleObj.id}')">Details</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Recommended opportunities (roles not yet applied to)
+      const recs = SAMPLE_INTERNSHIPS.filter(i => !hasApplied(i.id)).slice(0, 3);
+      recEl.innerHTML = recs.map(item => `
+        <div style="padding:0.85rem; border:1px solid var(--border-color); border-radius:var(--radius-sm); background:var(--bg-canvas); display:flex; align-items:center; justify-content:space-between; gap:0.75rem;">
+          <div>
+            <strong style="display:block; font-size:0.9rem;">${item.role}</strong>
+            <span style="font-size:0.8rem; color:var(--text-muted);">${item.company} • ${formatINR(item.stipend)}</span>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="openDetailsModal('${item.id}')">View</button>
+        </div>
+      `).join('');
+    }
+
+    function updateBadges() {
+      document.getElementById('savedCountBadge').textContent = savedIds.length;
+      document.getElementById('appsCountBadge').textContent = applications.length;
+      document.getElementById('dashSavedCount').textContent = savedIds.length;
+      document.getElementById('dashAppsCount').textContent = applications.length;
+    }
+
+    // =========================================================================
+    // SAVE & DEMO APPLICATION INTERACTIONS
+    // =========================================================================
+    function toggleSave(id) {
+      if (savedIds.includes(id)) {
+        savedIds = savedIds.filter(item => item !== id);
+        showToast('Removed from Saved Internships');
+      } else {
+        savedIds.push(id);
+        showToast('Saved internship to your shortlist');
+      }
+      persistState();
+      updateBadges();
+      if (activeView === 'explore') applyFilters();
+      if (activeView === 'saved') renderSavedView();
+    }
+
+    function openDetailsModal(id) {
+      const item = SAMPLE_INTERNSHIPS.find(i => i.id === id);
+      if (!item) return;
+
+      const applied = hasApplied(id);
+      const isSaved = savedIds.includes(id);
+
+      document.getElementById('modalBody').innerHTML = `
+        <div style="display:flex; align-items:center; gap:0.85rem; margin-bottom:1rem; padding-right:2rem;">
+          <div class="company-badge">${item.initials}</div>
+          <div>
+            <h2 id="modalTitle" style="font-size:1.6rem;">${item.role}</h2>
+            <p style="color:var(--text-muted); font-size:0.9rem;">${item.company}</p>
+          </div>
+        </div>
+
+        <div class="card-tags" style="margin-bottom:1.1rem;">
+          <span class="tag tag-teal">${item.workType}</span>
+          <span class="tag tag-navy">${item.industry}</span>
+          <span class="tag tag-neutral">${item.experience}</span>
+          <span class="tag tag-coral">Sample Listing</span>
+        </div>
+
+        <div class="card-meta-grid" style="margin-bottom:1.25rem;">
+          <div class="meta-item"><span>Location</span><strong>${item.location}</strong></div>
+          <div class="meta-item"><span>Monthly Stipend</span><strong>${formatINR(item.stipend)}</strong></div>
+          <div class="meta-item"><span>Duration</span><strong>${item.duration}</strong></div>
+          <div class="meta-item"><span>Application Deadline</span><strong>${formatDate(item.deadline)}</strong></div>
+        </div>
+
+        <h3 style="font-size:0.95rem; font-weight:700; margin-bottom:0.4rem;">About the Role</h3>
+        <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:1rem;">${item.summary}</p>
+
+        <h3 style="font-size:0.95rem; font-weight:700; margin-bottom:0.4rem;">What You Will Work On</h3>
+        <ul class="resource-list" style="margin-bottom:1.1rem;">
+          ${item.responsibilities.map(r => `<li>${r}</li>`).join('')}
+        </ul>
+
+        <h3 style="font-size:0.95rem; font-weight:700; margin-bottom:0.45rem;">Helpful Skills</h3>
+        <div class="card-tags" style="margin-bottom:1.4rem;">
+          ${item.skills.map(s => `<span class="tag tag-neutral">${s}</span>`).join('')}
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem; padding-top:1rem; border-top:1px solid var(--border-color);">
+          <button class="btn btn-secondary btn-sm" onclick="toggleSave('${item.id}'); openDetailsModal('${item.id}');">
+            ${isSaved ? '♥ Saved' : '♡ Save for Later'}
+          </button>
+          ${
+            applied
+              ? `<button class="btn btn-coral btn-sm" onclick="closeModal(); switchView('applications');">✓ Applied — View Status</button>`
+              : `<button class="btn btn-primary" onclick="openApplyForm('${item.id}')">Apply Now (Demo)</button>`
+          }
+        </div>
+      `;
+
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function openApplyForm(id) {
+      const item = SAMPLE_INTERNSHIPS.find(i => i.id === id);
+      if (!item) return;
+
+      document.getElementById('modalBody').innerHTML = `
+        <h2 id="modalTitle" style="font-size:1.55rem; margin-bottom:0.25rem; padding-right:2rem;">Demo Application</h2>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:1.1rem;">
+          Applying for <strong>${item.role}</strong> at ${item.company}
+        </p>
+
+        <div style="background:#FFF7ED; border:1px solid #FED7AA; color:#9A3412; font-size:0.8rem; padding:0.65rem 0.85rem; border-radius:var(--radius-sm); margin-bottom:1.15rem;">
+          Demo Form: Stored only in your browser's localStorage. Do not enter sensitive personal details.
+        </div>
+
+        <form onsubmit="submitDemoApplication(event, '${item.id}')">
+          <div class="form-field">
+            <label for="appName">Student Display Name</label>
+            <input id="appName" type="text" required value="Ananya Sharma" placeholder="Your name" />
+          </div>
+          <div class="form-field">
+            <label for="appCollege">College &amp; Year of Study</label>
+            <input id="appCollege" type="text" required value="3rd Year, B.Tech Computer Engineering" placeholder="e.g., 2nd Year, B.Des" />
+          </div>
+          <div class="form-field">
+            <label for="appPortfolio">Portfolio / GitHub / LinkedIn URL (Optional)</label>
+            <input id="appPortfolio" type="url" placeholder="https://github.com/student-demo" />
+          </div>
+          <div class="form-field">
+            <label for="appNote">Why are you interested in this role?</label>
+            <textarea id="appNote" rows="3" required placeholder="Share a brief note on your projects or curiosity for this field..."></textarea>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:0.65rem; margin-top:1.2rem;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="openDetailsModal('${item.id}')">Back</button>
+            <button type="submit" class="btn btn-primary">Submit Demo Application</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function submitDemoApplication(event, id) {
+      event.preventDefault();
+      const name = document.getElementById('appName').value.trim();
+      const college = document.getElementById('appCollege').value.trim();
+      const note = document.getElementById('appNote').value.trim();
+
+      if (!hasApplied(id)) {
+        applications.unshift({
+          internshipId: id,
+          applicantName: name,
+          college,
+          note,
+          appliedOn: new Date().toISOString().slice(0, 10),
+          status: 'Application Submitted (Demo)'
+        });
+        persistState();
+        updateBadges();
+      }
+
+      const item = SAMPLE_INTERNSHIPS.find(i => i.id === id);
+      document.getElementById('modalBody').innerHTML = `
+        <div style="text-align:center; padding:1rem 0.5rem;">
+          <div style="width:54px; height:54px; border-radius:50%; background:var(--teal-soft); color:var(--teal-hover); display:grid; place-items:center; font-size:1.5rem; margin:0 auto 1rem;">✓</div>
+          <h2 id="modalTitle" style="font-size:1.7rem; margin-bottom:0.4rem;">Demo Application Submitted!</h2>
+          <p style="color:var(--text-muted); font-size:0.93rem; max-width:440px; margin:0 auto 1.4rem;">
+            Your sample application for <strong>${item.role}</strong> at <strong>${item.company}</strong> has been recorded locally.
+          </p>
+          <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-sm" onclick="closeModal()">Keep Exploring</button>
+            <button class="btn btn-primary btn-sm" onclick="closeModal(); switchView('applications');">View My Applications</button>
+          </div>
+        </div>
+      `;
+
+      if (activeView === 'explore') applyFilters();
+      if (activeView === 'saved') renderSavedView();
+      showToast('Demo application submitted!');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target.id === 'modalBackdrop') closeModal();
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeModal();
+    });
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_SAVED);
+      localStorage.removeItem(STORAGE_APPS);
+      savedIds = loadSavedIds();
+      applications = loadApplications();
+      updateBadges();
+      if (activeView === 'explore') applyFilters();
+      if (activeView === 'saved') renderSavedView();
+      if (activeView === 'applications') renderApplicationsView();
+      showToast('Demo data reset to defaults');
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // Initialize App
+    updateBadges();
+    applyFilters();
+  </script>
+</body>
+</html>
